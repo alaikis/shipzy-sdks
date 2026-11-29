@@ -45,6 +45,7 @@ import { PlatformConfigClient } from './platform';
 import { UploadClient } from './upload';
 import { ValidationClient } from './validation';
 import { SupportTicketClient } from './support_ticket';
+import { BatteryPassportClient } from './battery';
 
 // ============ Re-exports from new modules ============
 
@@ -67,6 +68,19 @@ export type { Address, AddressListResponse } from './address';
 
 export { CarrierEpodClient } from './carrier-epod';
 export { CarrierAddressClient } from './carrier-address';
+
+// Change: compliance-battery-followups-closure — 电池护照模块
+export { BatteryPassportClient } from './battery';
+export type {
+    BatteryModel,
+    BatteryUnit,
+    DppRecord,
+    BpFieldDefinition,
+    BpFieldGroup,
+    BpFieldDefinitionResponse,
+    BpAttachmentResult,
+    LifecycleEvent,
+} from './battery';
 
 // ============ VERSION ============
 
@@ -100,6 +114,7 @@ export class ZymeupClient {
     public upload: UploadClient;
     public validation: ValidationClient;
     public supportTicket: SupportTicketClient;
+    public battery: BatteryPassportClient;
     private config: ZymeupConfig;
 
     constructor(config: Partial<ZymeupConfig> = {}) {
@@ -129,6 +144,7 @@ export class ZymeupClient {
         this.upload = new UploadClient(this.config);
         this.validation = new ValidationClient(this.config);
         this.supportTicket = new SupportTicketClient(this.config);
+        this.battery = new BatteryPassportClient(this.config);
     }
 
     updateToken(token: string): void {
@@ -155,6 +171,7 @@ export class ZymeupClient {
         this.upload.setToken(token);
         this.validation.setToken(token);
         this.supportTicket.setToken(token);
+        this.battery.setToken(token);
     }
 
     updateConfig(config: Partial<ZymeupConfig>): void {
@@ -190,6 +207,7 @@ export class ZymeupClient {
         if (this.upload) this.upload.setConfig(config);
         if (this.validation) this.validation.setConfig(config);
         if (this.supportTicket) this.supportTicket.setConfig(config);
+        if (this.battery) this.battery.setConfig(config);
     }
 
     isMerchant(): boolean {

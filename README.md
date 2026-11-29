@@ -52,6 +52,7 @@ Official multi-language SDK for the [Shipzy](https://shipzy.me) logistics platfo
 | Support Ticket | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — |
 | Compliance | ✅ | ✅ | — | — | — | — | — | — | — | — | — |
 | CPSC | ✅ | ✅ | — | — | — | — | — | — | — | — | — |
+| Battery Passport | ✅ | ✅ | ✅ | ✅ | — | ✅ | — | — | — | — | — |
 | Validation | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Web Components | ✅ | — | — | — | — | — | — | — | — | — | — |
 

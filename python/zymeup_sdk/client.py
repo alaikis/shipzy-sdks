@@ -21,6 +21,7 @@ from .carrier_address import CarrierAddressClient
 from .platform_config import PlatformConfigClient
 from .compliance import ComplianceClient
 from .cpsc import CpscClient
+from .battery_passport import BatteryPassportClient
 
 VERSION = "2.0.0"
 BASE_URL = "https://api.zymeup.com"
@@ -58,6 +59,7 @@ class ZymeupClient:
         self.platform_config = PlatformConfigClient(self)
         self.compliance = ComplianceClient(self)
         self.cpsc = CpscClient(self)
+        self.battery = BatteryPassportClient(self)
 
     def request(self, method: str, path: str, **kwargs) -> Dict[str, Any]:
         url = f"{self.base_url}{path}"

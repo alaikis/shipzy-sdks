@@ -44,6 +44,8 @@ class ZymeupClient
     public TrackingClient $tracking;
     public CpscClient $cpsc;
     public ValidationClient $validation;
+    /** Change: compliance-battery-followups-closure — 电池护照模块 */
+    public BatteryPassportClient $battery;
 
     public function __construct(string $apiKey, string $baseUrl = self::BASE_URL, int $timeout = 30)
     {
@@ -74,6 +76,7 @@ class ZymeupClient
         $this->tracking = new TrackingClient($this);
         $this->cpsc = new CpscClient($this);
         $this->validation = new ValidationClient($this);
+        $this->battery = new BatteryPassportClient($this);
     }
 
     public function setOnRequest(?callable $fn): void

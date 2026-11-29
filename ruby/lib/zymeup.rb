@@ -179,6 +179,86 @@ module Zymeup
     end
   end
 
+  # Change: compliance-battery-followups-closure — 电池护照（EU 2023/1542）
+  # payload 透传；角色由后端按租户类型推导。
+  class BatteryPassportClient < HttpClient
+    def list_models(category: nil)
+      q = build_query({ category: category })
+      request("/api/v1/battery-passport/models#{q}")
+    end
+
+    def create_model(data)
+      request('/api/v1/battery-passport/models', method: :post, body: data)
+    end
+
+    def list_units(category: nil)
+      q = build_query({ category: category })
+      request("/api/v1/battery-passport/units#{q}")
+    end
+
+    def create_unit(data)
+      request('/api/v1/battery-passport/units', method: :post, body: data)
+    end
+
+    def get_unit(ubi)
+      request("/api/v1/battery-passport/units/#{ubi}")
+    end
+
+    def submit_record(ubi, data)
+      request("/api/v1/battery-passport/units/#{ubi}/records", method: :post, body: data)
+    end
+
+    def register(ubi, data)
+      request("/api/v1/battery-passport/units/#{ubi}/register", method: :post, body: data)
+    end
+
+    def list_events(ubi)
+      request("/api/v1/battery-passport/units/#{ubi}/events")
+    end
+
+    def create_event(ubi, data)
+      request("/api/v1/battery-passport/units/#{ubi}/events", method: :post, body: data)
+    end
+
+    def list_field_definitions(category)
+      request("/api/v1/battery-passport/field-definitions?category=#{category}")
+    end
+
+    # multipart 上传（field_key 可选）
+    def upload_attachment(ubi, file_path, field_key: nil)
+      uri = URI.join(@config.base_url, "/api/v1/battery-passport/units/#{ubi}/attachments")
+      http = Net::HTTP.new(uri.host, uri.port)
+      http.use_ssl = uri.scheme == 'https'
+      http.read_timeout = @config.timeout_seconds
+      boundary = "----RubySDKBoundary#{SecureRandom.uuid}"
+      request = Net::HTTP::Post.new(uri)
+      request['Authorization'] = auth_header if @config.token
+      request['Content-Type'] = "multipart/form-data; boundary=#{boundary}"
+      file_content = File.binread(file_path)
+      parts = [
+        "--#{boundary}",
+        "Content-Disposition: form-data; name=\"file\"; filename=\"#{File.basename(file_path)}\"",
+        'Content-Type: application/octet-stream',
+        '',
+        file_content
+      ]
+      unless field_key.nil? || field_key.empty?
+        parts += [
+          "--#{boundary}",
+          'Content-Disposition: form-data; name="field_key"',
+          '',
+          field_key
+        ]
+      end
+      parts << "--#{boundary}--"
+      request.body = parts.join("\r\n")
+      response = http.request(request)
+      JSON.parse(response.body)
+    rescue JSON::ParserError
+      {}
+    end
+  end
+
   class OrderClient < HttpClient
     def list(page: 1, page_size: 25, status: nil)
       q = build_query({ page: page, page_size: page_size, status: status })
@@ -699,7 +779,7 @@ module Zymeup
                 :activation, :age_verification, :pickup_point, :product,
                 :finance, :notification, :support_ticket, :validation, :role,
                 :tracking, :upload, :public_epod, :carrier, :platform_config,
-                :compliance, :cpsc
+                :compliance, :cpsc, :battery
 
     def initialize(config = Config.new)
       @role = config.role
@@ -724,6 +804,7 @@ module Zymeup
       @platform_config = PlatformConfigClient.new(config)
       @compliance = ComplianceClient.new(config)
       @cpsc = CpscClient.new(config)
+      @battery = BatteryPassportClient.new(config)
     end
 
     def update_token(token)
@@ -747,6 +828,7 @@ module Zymeup
       @platform_config.set_token(token)
       @compliance.set_token(token)
       @cpsc.set_token(token)
+      @battery.set_token(token)
     end
 
     def merchant?

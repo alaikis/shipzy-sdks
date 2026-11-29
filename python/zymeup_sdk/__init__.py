@@ -22,6 +22,7 @@ from .carrier_address import CarrierAddressClient
 from .platform_config import PlatformConfigClient
 from .compliance import ComplianceClient
 from .cpsc import CpscClient
+from .battery_passport import BatteryPassportClient
 
 __all__ = [
     "ZymeupClient",
@@ -48,4 +49,5 @@ __all__ = [
     "PlatformConfigClient",
     "ComplianceClient",
     "CpscClient",
+    "BatteryPassportClient",
 ]

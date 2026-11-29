@@ -13,6 +13,8 @@ type ZymeupClient struct {
 	Finance         *FinanceClient
 	SupportTicket   *SupportTicketClient
 	Validation      *ValidationClient
+	// Change: compliance-battery-followups-closure — 电池护照模块
+	Battery *BatteryPassportClient
 }
 
 // NewZymeupClient creates a new ZymeupClient with the given API key
@@ -30,5 +32,6 @@ func NewZymeupClient(apiKey string) *ZymeupClient {
 		Finance:         NewFinanceClient(c),
 		SupportTicket:   NewSupportTicketClient(c),
 		Validation:      NewValidationClient(c),
+		Battery:         NewBatteryPassportClient(c),
 	}
 }
