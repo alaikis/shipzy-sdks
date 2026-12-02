@@ -29,6 +29,7 @@ import { CarrierEpodClient } from './carrier-epod';
 import { CarrierAddressClient } from './carrier-address';
 import { PickupPointClient } from './pickup-points';
 import { ShipmentClient } from './shipment';
+import { FreightClient } from './freight';
 import { ParcelClient } from './parcel';
 import { AgeVerificationClient } from './age-verification';
 import { ActivationClient } from './activation';
@@ -69,6 +70,20 @@ export type { Address, AddressListResponse } from './address';
 export { CarrierEpodClient } from './carrier-epod';
 export { CarrierAddressClient } from './carrier-address';
 
+// Change: freight-tracking-phase1 — 海运/空运追踪
+export { FreightClient, FreightClient as FreightModule } from './freight';
+export type {
+    FreightShipment,
+    FreightEvent,
+    FreightDetail,
+    FreightListParams,
+    FreightListResponse,
+    CreateFreightParams,
+    FreightCancelResult,
+    FreightMode,
+    FreightStatus,
+} from './freight';
+
 // Change: compliance-battery-followups-closure — 电池护照模块
 export { BatteryPassportClient } from './battery';
 export type {
@@ -98,6 +113,7 @@ export class ZymeupClient {
     public carrierAddress: CarrierAddressClient;
     public pickupPoints: PickupPointClient;
     public shipment: ShipmentClient;
+    public freight: FreightClient;
     public parcel: ParcelClient;
     public ageVerification: AgeVerificationClient;
     public activation: ActivationClient;
@@ -129,6 +145,7 @@ export class ZymeupClient {
         this.carrierAddress = new CarrierAddressClient(this.config);
         this.pickupPoints = new PickupPointClient(this.config);
         this.shipment = new ShipmentClient(this.config);
+        this.freight = new FreightClient(this.config);
         this.parcel = new ParcelClient(this.config);
         this.ageVerification = new AgeVerificationClient(this.config);
         this.activation = new ActivationClient(this.config);
@@ -157,6 +174,7 @@ export class ZymeupClient {
         this.carrierAddress.setToken(token);
         this.pickupPoints.setToken(token);
         this.shipment.setToken(token);
+        this.freight.setToken(token);
         this.parcel.setToken(token);
         this.ageVerification.setToken(token);
         this.activation.setToken(token);
@@ -193,6 +211,7 @@ export class ZymeupClient {
         this.carrierEpod.setConfig(config);
         this.carrierAddress.setConfig(config);
         if (this.pickupPoints) this.pickupPoints.setConfig(config);
+        if (this.freight) this.freight.setConfig(config);
         if (this.parcel) this.parcel.setConfig(config);
         if (this.ageVerification) this.ageVerification.setConfig(config);
         if (this.activation) this.activation.setConfig(config);

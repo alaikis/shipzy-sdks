@@ -15,6 +15,7 @@ from .notification import DELIVERY_MODES, NOTIFICATION_CHANNELS, validate_channe
 from .support_ticket import SupportTicketClient
 from .validation import ValidationClient
 from .tracking import TrackingClient
+from .freight import FreightClient
 from .public_epod import PublicEpodClient
 from .carrier import CarrierClient
 from .carrier_epod import CarrierEpodClient
@@ -42,6 +43,7 @@ __all__ = [
     "SupportTicketClient",
     "ValidationClient",
     "TrackingClient",
+    "FreightClient",
     "PublicEpodClient",
     "CarrierClient",
     "CarrierEpodClient",

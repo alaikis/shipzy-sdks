@@ -13,6 +13,8 @@ type ZymeupClient struct {
 	Finance         *FinanceClient
 	SupportTicket   *SupportTicketClient
 	Validation      *ValidationClient
+	// Change: freight-tracking-phase1 — 海运/空运追踪模块
+	Freight *FreightClient
 	// Change: compliance-battery-followups-closure — 电池护照模块
 	Battery *BatteryPassportClient
 }
@@ -32,6 +34,7 @@ func NewZymeupClient(apiKey string) *ZymeupClient {
 		Finance:         NewFinanceClient(c),
 		SupportTicket:   NewSupportTicketClient(c),
 		Validation:      NewValidationClient(c),
+		Freight:         NewFreightClient(c),
 		Battery:         NewBatteryPassportClient(c),
 	}
 }
